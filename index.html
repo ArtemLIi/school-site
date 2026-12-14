@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наш Класс</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='44' y='74' width='12' height='20' rx='2' fill='%238b5a2b'/%3E%3Cpolygon points='50,4 78,46 62,46 90,82 10,82 38,46 22,46' fill='%232e8b57'/%3E%3Ccircle cx='50' cy='8' r='6' fill='%23f5c542'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+    <header>
+        <nav aria-label="Основная навигация">
+            <div class="logo">🎄 Наш Класс</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active" aria-current="page">Главная</a></li>
+                <li><a href="#board">Объявления</a></li>
+                <li><a href="#calendar">Календарь</a></li>
+                <li><a href="#homework">ДЗ</a></li>
+                <li><a href="#polls">Опросы</a></li>
+                <li><a href="#library">Библиотека</a></li>
+                <li><a href="#achievements">Достижения</a></li>
+                <li><a href="#photos">Фото</a></li>
+                <li><a href="#schedule">Расписание</a></li>
+                <li><a href="#birthday">Именинники</a></li>
+                <li><a href="#rating">Рейтинг</a></li>
+                <li><a href="#calculator">Калькулятор</a></li>
+                <li><a href="#board-draw">Доска</a></li>
+                <li><a href="#newyear">🎄 Новый год</a></li>
+            </ul>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Сменить тему" aria-label="Сменить тему">🌙</button>
+            <button class="teacher-btn" onclick="showLogin()" id="teacher-login-btn">🔑 Вход<span class="teacher-label-extra"> учителя</span></button>
+            <button class="teacher-btn logout-btn" onclick="logout()" id="teacher-logout-btn" style="display:none">🚪 Выйти</button>
+            <button class="hamburger" onclick="toggleMenu()" aria-label="Открыть меню" aria-expanded="false">☰</button>
+        </nav>
+    </header>
+
+    <div class="nav-overlay" id="nav-overlay" onclick="closeMenu()" aria-hidden="true"></div>
+    <button class="nav-close" id="nav-close" onclick="closeMenu()" aria-label="Закрыть меню">✕</button>
+
+    <main>
+        <!-- Главная -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <span class="hero-badge">🎄 С Новым годом! Школьный портал класса</span>
+                <h1>Добро пожаловать на сайт нашего класса!</h1>
+                <p class="hero-subtitle">Объявления, расписание, домашние задания, опросы, фото и доска для рисования — всё в одном месте.</p>
+                <div class="hero-actions">
+                    <a href="#board" class="hero-btn">📢 Объявления</a>
+                    <a href="#schedule" class="hero-btn">📅 Расписание</a>
+                    <a href="#homework" class="hero-btn">📚 Домашнее задание</a>
+                    <a href="#board-draw" class="hero-btn hero-btn-accent">🎨 Доска</a>
+                </div>
+            </div>
+            <div class="hero-photo-wrap">
+                <img src="class-photo.jpg" alt="Фото нашего класса" class="hero-photo">
+            </div>
+        </section>
+
+        <!-- Доска объявлений -->
+        <section id="board" class="section">
+            <h2>📢 Доска объявлений</h2>
+            <div class="add-post admin-only">
+                <textarea id="announcement-text" placeholder="Новое объявление..."></textarea>
+                <button onclick="addAnnouncement()">Опубликовать</button>
+            </div>
+            <div id="announcements" class="posts-container"></div>
+        </section>
+
+        <!-- Календарь -->
+        <section id="calendar" class="section">
+            <h2>📅 Календарь</h2>
+            <div class="add-event admin-only">
+                <input type="date" id="event-date">
+                <input type="text" id="event-title" placeholder="Название события">
+                <select id="event-type">
+                    <option value="control">Контрольная</option>
+                    <option value="project">Проект</option>
+                    <option value="holiday">Праздник</option>
+                    <option value="vacation">Каникулы</option>
+                </select>
+                <button onclick="addEvent()">Добавить</button>
+            </div>
+            <div id="calendar-events" class="events-container"></div>
+        </section>
+
+        <!-- Домашнее задание -->
+        <section id="homework" class="section">
+            <h2>📚 Домашнее задание</h2>
+            <div class="add-homework admin-only">
+                <input type="text" id="hw-subject" placeholder="Предмет">
+                <input type="date" id="hw-date">
+                <textarea id="hw-text" placeholder="Задание..."></textarea>
+                <button onclick="addHomework()">Добавить ДЗ</button>
+            </div>
+            <div id="homework-list" class="homework-container"></div>
+        </section>
+
+        <!-- Опросы -->
+        <section id="polls" class="section">
+            <h2>📊 Анонимные опросы</h2>
+            <div class="create-poll admin-only">
+                <input type="text" id="poll-question" placeholder="Вопрос опроса">
+                <div id="poll-options">
+                    <input type="text" class="poll-option-input" placeholder="Вариант 1">
+                    <input type="text" class="poll-option-input" placeholder="Вариант 2">
+                </div>
+                <button type="button" class="btn-secondary" onclick="addPollOption()">+ Добавить вариант</button>
+                <button onclick="createPoll()">Создать опрос</button>
+            </div>
+            <div id="polls-container" class="polls-container"></div>
+        </section>
+
+        <!-- Библиотека -->
+        <section id="library" class="section">
+            <h2>📖 Библиотека ресурсов</h2>
+            <div class="add-resource admin-only">
+                <input type="text" id="resource-title" placeholder="Название">
+                <input type="url" id="resource-url" placeholder="URL">
+                <select id="resource-type">
+                    <option value="site">Сайт</option>
+                    <option value="video">Видео</option>
+                    <option value="notes">Конспект</option>
+                    <option value="prep">Подготовка к контрольной</option>
+                </select>
+                <button onclick="addResource()">Добавить</button>
+            </div>
+            <div id="resources-container" class="resources-container"></div>
+        </section>
+
+        <!-- Достижения -->
+        <section id="achievements" class="section">
+            <h2>🏆 Достижения класса</h2>
+            <div class="motto-section">
+                <h3>🎖️ Герб класса</h3>
+                <div class="emblem">
+                    <div class="emblem-placeholder">🛡️</div>
+                    <p>Герб нашего класса</p>
+                </div>
+            </div>
+            <div class="add-achievement admin-only">
+                <input type="text" id="achievement-title" placeholder="Достижение">
+                <input type="text" id="achievement-desc" placeholder="Описание">
+                <button onclick="addAchievement()">Добавить</button>
+            </div>
+            <div id="achievements-list" class="achievements-container"></div>
+
+            <div class="competitions">
+                <h3>🎯 Конкурсы класса</h3>
+                <div class="add-competition admin-only">
+                    <input type="text" id="competition-title" placeholder="Название конкурса">
+                    <input type="number" id="competition-points" placeholder="Баллы">
+                    <button onclick="addCompetition()">Добавить</button>
+                </div>
+                <div id="competitions-list" class="competitions-container"></div>
+            </div>
+        </section>
+
+        <!-- Фото -->
+        <section id="photos" class="section">
+            <h2>📸 Фото с мероприятий</h2>
+            <div class="add-photo admin-only">
+                <input type="text" id="photo-title" placeholder="Название мероприятия">
+                <input type="url" id="photo-url" placeholder="Ссылка на фото (Google Drive, Imgur...)">
+                <button onclick="addPhoto()">Добавить фото</button>
+            </div>
+            <div id="photos-container" class="photos-container"></div>
+        </section>
+
+        <!-- Расписание -->
+        <section id="schedule" class="section">
+            <h2>📅 Расписание</h2>
+            <div class="add-schedule admin-only">
+                <select id="schedule-day">
+                    <option value="Понедельник">Понедельник</option>
+                    <option value="Вторник">Вторник</option>
+                    <option value="Среда">Среда</option>
+                    <option value="Четверг">Четверг</option>
+                    <option value="Пятница">Пятница</option>
+                    <option value="Суббота">Суббота</option>
+                </select>
+                <input type="number" id="schedule-lesson" placeholder="№ урока" min="1" max="8">
+                <select id="schedule-subject">
+                    <option value="" disabled selected>Предмет</option>
+                    <option value="Алгебра">Алгебра</option>
+                    <option value="Геометрия">Геометрия</option>
+                    <option value="Русский язык">Русский язык</option>
+                    <option value="Литература">Литература</option>
+                    <option value="Физика">Физика</option>
+                    <option value="Биология">Биология</option>
+                    <option value="История">История</option>
+                    <option value="ВиС">ВиС</option>
+                    <option value="География">География</option>
+                    <option value="Английский язык">Английский язык</option>
+                    <option value="Информатика">Информатика</option>
+                    <option value="Физкультура">Физкультура</option>
+                    <option value="Музыка">Музыка</option>
+                    <option value="ИЗО">ИЗО</option>
+                    <option value="Технология">Технология</option>
+                </select>
+                <button onclick="addSchedule()">Добавить</button>
+            </div>
+            <div id="schedule-container" class="schedule-container"></div>
+        </section>
+
+        <!-- Именинники -->
+        <section id="birthday" class="section">
+            <h2>🎂 Именинники</h2>
+            <div class="add-birthday admin-only">
+                <input type="text" id="birthday-name" placeholder="Имя">
+                <input type="date" id="birthday-date">
+                <button onclick="addBirthday()">Добавить</button>
+            </div>
+            <div id="birthdays-container" class="birthdays-container"></div>
+        </section>
+
+        <!-- Рейтинг класса -->
+        <section id="rating" class="section">
+            <h2>📈 Рейтинг класса</h2>
+            <div class="rating-controls admin-only">
+                <input type="text" id="rating-name" placeholder="Имя">
+                <input type="text" id="rating-subject" placeholder="Предмет">
+                <input type="number" id="rating-score" placeholder="Балл" min="0" max="100">
+                <button onclick="addRating()">Добавить</button>
+            </div>
+            <div id="rating-container" class="rating-container"></div>
+        </section>
+
+        <!-- Калькулятор оценок -->
+        <section id="calculator" class="section">
+            <h2>🧮 Калькулятор оценок</h2>
+            <div class="calculator-card">
+                <h3>Добавить оценку</h3>
+                <p class="calc-note">Калькулятор личный: оценки сохраняются только в вашем браузере и не видны другим ученикам.</p>
+                <div class="calc-add">
+                    <select id="calc-subject">
+                        <option value="" disabled selected>Выбери предмет</option>
+                        <option value="Алгебра">Алгебра</option>
+                        <option value="Геометрия">Геометрия</option>
+                        <option value="Русский язык">Русский язык</option>
+                        <option value="Литература">Литература</option>
+                        <option value="Физика">Физика</option>
+                        <option value="Биология">Биология</option>
+                        <option value="История">История</option>
+                        <option value="ВиС">ВиС</option>
+                        <option value="География">География</option>
+                        <option value="Английский язык">Английский язык</option>
+                        <option value="Информатика">Информатика</option>
+                        <option value="Физкультура">Физкультура</option>
+                        <option value="Музыка">Музыка</option>
+                        <option value="ИЗО">ИЗО</option>
+                        <option value="Технология">Технология</option>
+                    </select>
+                    <input type="number" id="calc-grade" placeholder="Оценка (2-5)" min="2" max="5">
+                    <button onclick="addGrade()">Добавить</button>
+                </div>
+            </div>
+            <div id="calc-results" class="calc-results"></div>
+        </section>
+
+        <!-- Доска для рисования -->
+        <section id="board-draw" class="section">
+            <h2>🎨 Доска для рисования</h2>
+            <div class="board-toolbar">
+                <div class="board-group board-colors">
+                    <span class="toolbar-label">Цвет:</span>
+                    <button class="color-btn active" data-color="#1e3a5f" style="background:#1e3a5f" title="Тёмно-синий" aria-label="Тёмно-синий"></button>
+                    <button class="color-btn" data-color="#ef476f" style="background:#ef476f" title="Розовый" aria-label="Розовый"></button>
+                    <button class="color-btn" data-color="#4361ee" style="background:#4361ee" title="Синий" aria-label="Синий"></button>
+                    <button class="color-btn" data-color="#06d6a0" style="background:#06d6a0" title="Зелёный" aria-label="Зелёный"></button>
+                    <button class="color-btn" data-color="#ffd166" style="background:#ffd166" title="Жёлтый" aria-label="Жёлтый"></button>
+                    <button class="color-btn" data-color="#ff6b35" style="background:#ff6b35" title="Оранжевый" aria-label="Оранжевый"></button>
+                    <button class="color-btn" data-color="#ffffff" style="background:#ffffff" title="Белый" aria-label="Белый"></button>
+                    <input type="color" id="custom-color" value="#1e3a5f" title="Свой цвет" aria-label="Свой цвет">
+                </div>
+                <div class="board-group board-size">
+                    <span class="toolbar-label">Кисть:</span>
+                    <input type="range" id="brush-size" min="1" max="30" value="3" aria-label="Размер кисти">
+                    <span id="brush-size-label">3px</span>
+                </div>
+                <div class="board-group board-modes">
+                    <button id="mode-pencil" class="mode-btn active" onclick="setBoardMode('pencil')">✏️ Карандаш</button>
+                    <button id="mode-eraser" class="mode-btn" onclick="setBoardMode('eraser')">🧽 Ластик</button>
+                    <button id="mode-line" class="mode-btn" onclick="setBoardMode('line')">📏 Линия</button>
+                    <button id="mode-rect" class="mode-btn" onclick="setBoardMode('rect')">⬜ Прямоугольник</button>
+                    <button id="mode-circle" class="mode-btn" onclick="setBoardMode('circle')">⭕ Круг</button>
+                    <button id="mode-text" class="mode-btn" onclick="setBoardMode('text')">📝 Текст</button>
+                    <button id="mode-table" class="mode-btn" onclick="setBoardMode('table')">📋 Таблица</button>
+                </div>
+                <div class="board-group board-actions">
+                    <button id="board-undo" class="board-action-btn admin-only" onclick="undoBoard()" title="Отменить (только учитель)">↶ Отменить</button>
+                    <button id="board-redo" class="board-action-btn admin-only" onclick="redoBoard()" title="Повторить (только учитель)">↷ Повторить</button>
+                    <button class="board-action-btn board-action-danger admin-only" onclick="clearBoard()">🗑 Очистить</button>
+                    <span id="board-status" class="board-status" aria-live="polite"></span>
+                </div>
+            </div>
+            <div class="board-container">
+                <canvas id="drawing-canvas"></canvas>
+                <div class="board-overlay" id="board-overlay"></div>
+            </div>
+            <p class="board-hint">Доска общая для всех: рисовать, добавлять текст и таблицы может каждый. Выберите инструмент «📝 Текст» или «📋 Таблица» и нажмите на нужное место доски. Ячейки таблицы можно редактировать прямо на доске. Отменять действия и удалять элементы может только учитель.</p>
+        </section>
+
+        <!-- Новый год -->
+        <section id="newyear" class="section">
+            <h2>🎄 Новый год</h2>
+            <div class="ny-hero">
+                <div class="ny-hero-glow" aria-hidden="true">🎄</div>
+                <p class="ny-hero-title">До Нового года осталось</p>
+                <div class="ny-countdown" id="ny-countdown">
+                    <div class="ny-count-item"><span id="ny-days">0</span><small>дней</small></div>
+                    <div class="ny-count-item"><span id="ny-hours">0</span><small>часов</small></div>
+                    <div class="ny-count-item"><span id="ny-minutes">0</span><small>минут</small></div>
+                    <div class="ny-count-item"><span id="ny-seconds">0</span><small>секунд</small></div>
+                </div>
+                <p class="ny-hero-sub" id="ny-greeting">Пусть этот год принесёт удачу, хорошие оценки и много ярких событий!</p>
+                <button class="ny-cracker-btn" onclick="fireCracker()">🎉 Хлопушка</button>
+            </div>
+
+            <div class="ny-grid">
+                <div class="ny-card">
+                    <div class="ny-card-icon">❄️</div>
+                    <h3>Зимние каникулы</h3>
+                    <p>Самое время отдохнуть, покататься на санках, коньках и лыжах, набраться сил перед новой четвертью.</p>
+                </div>
+                <div class="ny-card">
+                    <div class="ny-card-icon">🎁</div>
+                    <h3>Подарки и сюрпризы</h3>
+                    <p>Подготовьте небольшие сюрпризы одноклассникам и учителям — приятные мелочи запоминаются надолго.</p>
+                </div>
+                <div class="ny-card">
+                    <div class="ny-card-icon">🎉</div>
+                    <h3>Классный праздник</h3>
+                    <p>Устройте чаепитие, конкурсы, викторины и обмен новогодними пожеланиями в кругу класса.</p>
+                </div>
+                <div class="ny-card">
+                    <div class="ny-card-icon">🌟</div>
+                    <h3>Планы на год</h3>
+                    <p>Загадайте желание и запишите цели на следующий год: учиться лучше, участвовать в конкурсах, помогать друг другу.</p>
+                </div>
+            </div>
+
+            <div class="ny-interactive-grid">
+                <div class="ny-card ny-tree-card">
+                    <h3>Нарядите ёлку</h3>
+                    <p class="ny-card-text">Нажимайте на ёлку, чтобы вешать игрушки. Наряд сохранится в вашем браузере.</p>
+                    <div class="ny-tree" id="ny-tree" onclick="decorateTree(event)" role="button" tabindex="0" aria-label="Нарядить ёлку" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();decorateTree(event);}">
+                        <span class="ny-tree-crown" aria-hidden="true">🎄</span>
+                        <span class="ny-tree-ornaments" id="ny-tree-ornaments"></span>
+                    </div>
+                    <div class="ny-tree-footer">
+                        <span id="ny-tree-count">Игрушек: 0</span>
+                        <button class="btn-secondary" onclick="resetTree()">Сбросить</button>
+                    </div>
+                </div>
+                <div class="ny-card ny-wish-card">
+                    <h3>Загадайте желание</h3>
+                    <p class="ny-card-text">Напишите желание — оно сохранится в вашем браузере и будет ждать вас здесь.</p>
+                    <textarea id="ny-wish-input" maxlength="200" placeholder="Например: выучить все темы по алгебре..."></textarea>
+                    <div class="ny-wish-actions">
+                        <button onclick="saveNewYearWish()">Сохранить желание</button>
+                        <button class="btn-secondary" onclick="clearNewYearWish()">Удалить</button>
+                    </div>
+                    <p id="ny-wish-saved" class="ny-wish-saved"></p>
+                </div>
+            </div>
+
+            <div class="ny-quiz-box">
+                <h3>Новогодняя викторина</h3>
+                <p id="ny-quiz-progress" class="console-muted"></p>
+                <p id="ny-quiz-question" class="ny-quiz-question"></p>
+                <div id="ny-quiz-options" class="ny-quiz-options"></div>
+                <p id="ny-quiz-result" class="ny-quiz-result"></p>
+                <button id="ny-quiz-next" onclick="nextQuizQuestion()" style="display:none">Следующий вопрос →</button>
+            </div>
+
+            <div class="ny-wish-box">
+                <h3>Новогоднее пожелание</h3>
+                <p id="ny-wish">Нажмите на кнопку, чтобы получить пожелание!</p>
+                <button onclick="showNewYearWish()">✨ Получить пожелание</button>
+            </div>
+        </section>
+
+        <!-- Консоль разработчика -->
+        <section id="console" class="section">
+            <h2>🛠 Консоль разработчика</h2>
+
+            <div id="console-lock" class="console-card console-lock">
+                <div class="console-lock-icon">🔒</div>
+                <h3>Доступ только для разработчика</h3>
+                <div class="password-wrapper">
+                    <input type="password" id="console-password" placeholder="Пароль разработчика" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="toggle-password" onclick="toggleConsolePassword()" aria-label="Показать пароль">👁</button>
+                </div>
+                <button class="login-submit" onclick="consoleLogin()">Войти</button>
+                <p id="console-login-error" class="login-error" style="display:none"></p>
+            </div>
+
+            <div id="console-app" style="display:none">
+                <div class="console-topbar">
+                    <div class="console-status"><span class="console-dot"></span> Вы вошли как разработчик</div>
+                    <div class="console-topbar-actions">
+                        <button class="btn-secondary" onclick="loadConsoleLog()">🔄 Обновить</button>
+                        <button class="delete-btn console-logout" onclick="logoutDeveloper()">🚪 Выйти</button>
+                    </div>
+                </div>
+
+                <div class="console-tabs" role="tablist">
+                    <button class="console-tab active" data-tab="log" onclick="consoleTab('log')">📜 Журнал</button>
+                    <button class="console-tab" data-tab="data" onclick="consoleTab('data')">🗂 Данные</button>
+                    <button class="console-tab" data-tab="security" onclick="consoleTab('security')">🔐 Доступ</button>
+                </div>
+
+                <div id="console-tab-log" class="console-panel">
+                    <div class="console-panel-head">
+                        <h3>Последние изменения на сайте</h3>
+                        <span id="console-log-updated" class="console-muted"></span>
+                    </div>
+                    <div id="console-log-list" class="console-log-list"></div>
+                </div>
+
+                <div id="console-tab-data" class="console-panel" style="display:none">
+                    <div class="console-panel-head">
+                        <h3>Разделы сайта</h3>
+                    </div>
+                    <div id="console-data-list" class="console-data-list"></div>
+                </div>
+
+                <div id="console-tab-security" class="console-panel" style="display:none">
+                    <div class="console-card">
+                        <h3>Смена пароля разработчика</h3>
+                        <p class="console-muted">Пароль разработчика даёт доступ к этой консоли и ко всем действиям учителя. Хранится на сервере в виде хэша. После смены пароля все остальные сессии разработчика закрываются.</p>
+                        <div class="console-form">
+                            <input type="password" id="dev-old-password" placeholder="Текущий пароль разработчика" autocomplete="off">
+                            <input type="password" id="dev-new-password" placeholder="Новый пароль разработчика (от 6 символов)" autocomplete="off">
+                            <input type="password" id="dev-new-password-2" placeholder="Повторите новый пароль" autocomplete="off">
+                            <button onclick="changeConsolePassword('developer')">Сменить пароль разработчика</button>
+                        </div>
+                        <p id="dev-password-msg" class="console-msg" style="display:none"></p>
+                    </div>
+                    <div class="console-card">
+                        <h3>Смена пароля учителя</h3>
+                        <p class="console-muted">Отдельный пароль для входа учителя (кнопка «Вход учителя»). Он не даёт доступа к консоли разработчика.</p>
+                        <div class="console-form">
+                            <input type="password" id="teacher-new-password" placeholder="Новый пароль учителя (от 6 символов)" autocomplete="off">
+                            <input type="password" id="teacher-new-password-2" placeholder="Повторите новый пароль" autocomplete="off">
+                            <button onclick="changeConsolePassword('teacher')">Сменить пароль учителя</button>
+                        </div>
+                        <p id="teacher-password-msg" class="console-msg" style="display:none"></p>
+                    </div>
+                    <div class="console-card">
+                        <h3>Сессия</h3>
+                        <p class="console-muted">Вход действует 6 часов, после этого потребуется ввести пароль заново. Все действия учителя и разработчика записываются в журнал.</p>
+                        <button class="delete-btn console-logout" onclick="logoutDeveloper()">🚪 Выйти из консоли</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>🎄 С Новым годом! ❄️</p>
+        <p>© 2026–2027 Наш Класс</p>
+    </footer>
+
+    <button class="dev-corner-btn" onclick="navigateTo('console')" title="Консоль разработчика" aria-label="Консоль разработчика">🛠</button>
+
+    <!-- Модальное окно входа -->
+    <div id="login-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeLogin()" aria-label="Закрыть">✕</button>
+            <h2 id="login-title">🔐 Вход учителя</h2>
+            <p>Введите пароль для доступа к управлению сайтом</p>
+            <div class="password-wrapper">
+                <input type="password" id="teacher-password" placeholder="Пароль" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <button type="button" class="toggle-password" onclick="togglePassword()" aria-label="Показать пароль">👁</button>
+            </div>
+            <button class="login-submit" onclick="doLogin()">Войти</button>
+            <p id="login-error" class="login-error" style="display:none">Неверный пароль!</p>
+        </div>
+    </div>
+    <!-- Модальное окно: текст / таблица на доске -->
+    <div id="board-item-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="board-item-modal-title">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBoardItemModal()" aria-label="Закрыть">✕</button>
+            <h2 id="board-item-modal-title">📝 Текст на доске</h2>
+            <div id="board-item-text-fields">
+                <textarea id="board-text-input" rows="3" maxlength="500" placeholder="Введите текст..."></textarea>
+                <div class="board-item-field-row">
+                    <label for="board-text-color">Цвет</label>
+                    <input type="color" id="board-text-color" value="#1e3a5f" aria-label="Цвет текста">
+                    <label for="board-text-size">Размер</label>
+                    <input type="number" id="board-text-size" value="24" min="12" max="72" aria-label="Размер текста">
+                </div>
+            </div>
+            <div id="board-item-table-fields" style="display:none">
+                <div class="board-item-field-row">
+                    <label for="board-table-rows">Строк</label>
+                    <input type="number" id="board-table-rows" value="3" min="1" max="12" aria-label="Количество строк">
+                    <label for="board-table-cols">Столбцов</label>
+                    <input type="number" id="board-table-cols" value="3" min="1" max="8" aria-label="Количество столбцов">
+                </div>
+                <p class="board-item-note">Ячейки таблицы можно будет редактировать прямо на доске.</p>
+            </div>
+            <button class="login-submit" id="board-item-submit" onclick="confirmBoardItem()">Добавить на доску</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
